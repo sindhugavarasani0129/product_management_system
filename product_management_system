@@ -1,0 +1,180 @@
+class Product:
+    def __init__(self,id,name,price,rating):
+        self.id=id
+        self.name=name
+        self.price=price
+        self.rating=rating
+
+class User:
+    def __init__(self):
+        self.products=[]
+
+    def add_product(self):
+        if not self.products:
+
+            id=int(input("enter product id: "))
+            if id<=0:
+                print("ID must be positive.....!")
+                return
+            
+            name=input("enter product name: ").strip()
+            if name=="":
+                print("product name cannot be empty....!")
+                return
+            
+            price=int(input("enter product price: "))
+            if price<=0:
+                print("price must be positive...!")
+                return
+            
+            rating=float(input("enter product rating: "))
+            if rating<1 or rating>5:
+                print("rating must be between 1 and 5...!")
+                return
+            
+            product=Product(id,name,price,rating)
+            self.products.append(product)
+            print("product added successfully....!")
+            return
+        
+        while True:
+            id=int(input("enter your product id: "))
+            if id <=0:
+                print("ID must be positive....!")
+                continue
+
+            for p in self.products:
+                if p.id==id:
+                    print("product with this id is already exist...!")
+                    break
+
+            else:
+                break
+
+        name=input("enter product name: ").strip()
+        if name=="":
+            print("product name cannot be empty....!")
+            return
+        
+        price=int(input("enter product price: "))
+        if price<=0:
+            print("price must be positive....!")
+            return
+        
+        rating=float(input("enter product rating: "))
+        if rating<1 or rating>5:
+            print("rating must be between 1 and 5...!")
+            return
+        
+        product=Product(id,name,price,rating)
+        self.products.append(product)
+        print("product added successfully....!")
+
+    def delete_product(self):
+        if not self.products:
+            print("no products available to delete....!")
+            return
+        
+        id=int(input("enter your product id: "))
+        for p in self.products:
+            if p.id==id:
+                confirm=input(f"are you sure you want to delete {p.id}??? (yes/no): ").lower()
+                if confirm.lower()=='yes':
+                    self.products.remove(p)
+                    print("product removed successfully....!")
+                elif confirm.lower()=='no':
+                    print("Delete Cancelled")
+                else:
+                    print("invalid choice")
+                return
+        print("product with this id doesn't exist...!")
+    
+    def show_products(self):
+        if not self.products:
+            print("no products available to show....!")
+            return
+        print("|  ID  |  NAME  |  PRICE  |  RATING  |")
+        print('-'*40)
+        for p in self.products:
+            print(f"|  {p.id}  |  {p.name}  |  {p.price}  |  {p.rating}  ")
+            print('-'*40)
+
+    def search_products(self):
+        if not self.products:
+            print("no products available to search...!")
+            return
+        name=input("enter the product name...!").strip()
+        for p in self.products:
+            if p.name.lower()==name.lower():
+                print("|  ID  |  NAME  |  PRICE  |  RATING  |")
+                print('-'*40)
+                print(f"|  {p.id}  |  {p.name}  |  {p.price}  |  {p.rating}  ")
+                print('-'*40)
+                return
+        print("product with this name doesn't exist....!")
+
+    def sort_price(self):
+        if not self.products:
+            print("no products available to sort...!")
+            return
+        order=input("do you want to sort in ascending (asc) order or descending (desc) order???...").lower()
+        if order=="asc":
+            self.products.sort(key=lambda product:product.price)
+            print("product prices sorted from low to high")
+        elif order=="desc":
+            self.products.sort(key=lambda product:product.price,reverse=True)
+            print("product prices sorted from high to low")
+        else:
+            print("invalid choice....!")
+                
+
+    def sort_rating(self):
+        if not self.products:
+            print("no products available to sort...!")
+            return
+        self.products.sort(key = lambda product:product.rating, reverse=True)
+        print("Product Ratings are Sorted from High to Low..!") 
+
+    def highest_rated(self):
+        if not self.products:
+            print("No products available...!")
+            return
+        best=max(self.products,key=lambda product:product.rating)
+        print("highest rated product:")
+        print("|  ID  |  NAME  |  PRICE  |  RATING  |")
+        print("-"*40)
+        print(f"|  {best.id}  |  {best.name}  |  {best.price}  |  {best.rating}  |")
+
+user=User()
+
+print('<...............🙋‍♀️ PRODUCT MANAGEMENT SYSTEM 🙋‍♀️<...............>')
+
+while True:
+    print("\n1--> ADD PRODUCT")
+    print("2--> DELETE PRODUCT")
+    print("3--> SHOW PRODUCTS")
+    print("4--> SEARCH PRODUCT")
+    print("5--> SORT PRODUCT PRICE")
+    print("6--> SORT PRODUCT RATING")
+    print("7--> HIGHEST RATED PRODUCT")
+    print("8--> EXIT APPLICATION")
+
+    choice=int(input("enter your choice: "))
+    
+    match choice:
+
+        case 1:user.add_product()
+        case 2:user.delete_product()
+        case 3:user.show_products()
+        case 4:user.search_products()
+        case 5:user.sort_price()
+        case 6:user.sort_rating()
+        case 7:user.highest_rated()
+        case 8:
+            print("THANK YOU, VISIT AGAIN....!")
+            break
+
+        case _:print("Invalid choice,Try Again.....!")
+                
+
+ 
